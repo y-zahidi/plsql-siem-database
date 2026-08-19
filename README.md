@@ -1,82 +1,67 @@
 # PLSQL SIEM Database Showcase
 
-> PostgreSQL/PLSQL and MongoDB academic SIEM project - schema design, triggers, stored procedures, ETL, streaming, and dashboard reporting.
+> A portfolio case study in security-event modeling, database integrity, event streaming, ETL, and operational reporting.
 
-![status](https://img.shields.io/badge/status-portfolio_snapshot-5cf2c1?labelColor=0a0e14)
-![source](https://img.shields.io/badge/source-private-red?labelColor=0a0e14)
-![stack](https://img.shields.io/badge/stack-PostgreSQL_|_MongoDB-5cf2c1?labelColor=0a0e14)
-![dashboard](https://img.shields.io/badge/dashboard-Streamlit_|_Plotly-5cf2c1?labelColor=0a0e14)
+![Portfolio snapshot](https://img.shields.io/badge/status-portfolio_snapshot-5cf2c1?labelColor=0a0e14)
+![Private implementation](https://img.shields.io/badge/source-private-5cf2c1?labelColor=0a0e14)
+![Data layer](https://img.shields.io/badge/data-PostgreSQL_|_MongoDB-5cf2c1?labelColor=0a0e14)
+![Reporting](https://img.shields.io/badge/reporting-Streamlit_|_Plotly-5cf2c1?labelColor=0a0e14)
 
-This repository is a public showcase for my advanced database project. It documents a mini-SIEM platform while keeping the complete SQL, Python, JavaScript, and dashboard source private.
+## Case file
 
-## What this is
+This project models a compact SIEM data platform for security events such as IDS alerts, firewall activity, failed SSH attempts, SQL-injection attempts, and malware signals. The public repository is an evidence-rich showcase: it explains the system design, integrity decisions, data movement, and reporting surface while keeping the complete implementation private.
 
-The project models and analyzes security events such as IDS alerts, firewall logs, failed SSH attempts, SQL injection attempts, and malware signals.
+## What I designed
 
-Main ideas covered:
+The system connects a relational security-event model with an event-aware processing layer, a document-oriented reporting model, and a dashboard surface. The design emphasizes traceable data movement and explainable controls rather than a collection of disconnected database features.
 
-- PostgreSQL master schema with constraints, sequences, indexes, `INET`, `JSONB`, `pgcrypto`, and `pg_trgm`.
-- PL/pgSQL functions, triggers, stored procedures, cursors, and materialized views.
-- Audit integrity logic using chained hashes.
-- PostgreSQL `LISTEN/NOTIFY` streaming pattern.
-- MongoDB dashboard collections and aggregation queries.
-- Python ETL and Streamlit/Plotly SOC dashboard.
+| Layer | Design evidence |
+|:--|:--|
+| **Event model** | PostgreSQL schema with constraints, indexes, `INET`, `JSONB`, `pgcrypto`, and `pg_trgm`. |
+| **Integrity** | PL/pgSQL functions, triggers, procedures, materialized views, and chained audit hashes. |
+| **Processing** | Python ETL with batch synchronization and a `LISTEN/NOTIFY` streaming pattern. |
+| **Reporting model** | MongoDB collections and aggregations shaped for dashboard reads. |
+| **Presentation** | Streamlit and Plotly views for operational security-event analysis. |
 
 ## Architecture
 
-```text
-PostgreSQL
-  schema, constraints, triggers, procedures, audit chain
+![Transparent architecture diagram](screenshots/architecture-transparent.png)
 
-Python ETL / Streaming
-  batch sync plus LISTEN/NOTIFY event handling
+The primary path is **detection input → PostgreSQL event model → Python processing → MongoDB reporting model → dashboard**. Integrity logic remains close to the source data, while the reporting layer is optimized for analysis and presentation.
 
-MongoDB
-  dashboard-oriented document model and aggregations
+## Public evidence
 
-Streamlit Dashboard
-  SOC-style analytics and visual reporting
-```
+| Artifact | What it lets a reader verify |
+|:--|:--|
+| [`screenshots/architecture-transparent.png`](screenshots/architecture-transparent.png) | End-to-end data flow and system boundaries. |
+| [`screenshots/mcd.png`](screenshots/mcd.png) | Core data-model relationships. |
+| [`screenshots/dashboard_top.png`](screenshots/dashboard_top.png) | Reporting layout and operational overview. |
+| [`screenshots/dashboard_bottom.png`](screenshots/dashboard_bottom.png) | Lower-level reporting detail. |
+| [`code-snippets/alert-audit-pattern.sql`](code-snippets/alert-audit-pattern.sql) | A small illustrative integrity pattern without exposing the full implementation. |
 
-## Public Snapshot
+## What this proves
 
-| Path | Purpose |
-|---|---|
-| `screenshots/architecture.png` | Architecture diagram |
-| `screenshots/mcd.png` | Data model diagram |
-| `screenshots/dashboard_*.png` | Dashboard captures |
-| `code-snippets/alert-audit-pattern.sql` | Short illustrative PLSQL pattern |
+This case study demonstrates that I can model security context in a relational system, preserve traceability through integrity controls, move events between processing and reporting stores, and explain the resulting evidence through a usable dashboard surface.
 
-## Screenshots / Diagrams
+## Private implementation boundary
 
-| Architecture | MCD |
-|:--:|:--:|
-| ![Architecture](screenshots/architecture.png) | ![MCD](screenshots/mcd.png) |
+The complete SQL, Python, JavaScript, container setup, dashboard source, environment files, and generated archives are not published. This repository deliberately shares architecture, selected snippets, diagrams, screenshots, and engineering decisions without exposing credentials, private infrastructure, or a deployable copy of the system.
 
-| Dashboard Top | Dashboard Bottom |
-|:--:|:--:|
-| ![Dashboard top](screenshots/dashboard_top.png) | ![Dashboard bottom](screenshots/dashboard_bottom.png) |
+## Lessons learned
 
-## What is private
+1. Security context becomes more useful when the schema, integrity rules, and reporting model are designed together.
+2. `JSONB` supports variable alert payloads, but relational keys remain important for reliable reporting.
+3. Audit chains and triggers are valuable when their behavior remains simple enough to explain and revalidate.
+4. A document-oriented reporting model can complement a normalized source model when the data movement is explicit.
+5. A database showcase is stronger when it demonstrates both schema depth and operational interpretation.
 
-The complete `.sql`, `.py`, `.js`, Docker setup, Streamlit dashboard code, environment files, and generated archives are not published here. This keeps the academic source private while documenting the system design and results.
+## About
 
-## Lessons Learned
-
-1. SQL can model security context well when constraints and indexes are designed early.
-2. `JSONB` is useful for variable alert payloads, but relational keys still matter for reporting.
-3. Triggers and audit chains make integrity visible, but they must be kept simple and explainable.
-4. MongoDB works well as a dashboard read model when fed from a normalized PostgreSQL source.
-5. A database project is stronger when it includes both schema depth and operational visualization.
-
-## License
-
-Portfolio snapshot only - see [LICENSE](LICENSE). Full source code remains private.
-
-## About Me
-
-I am **Yassir Zahidi**, a Computer Engineering student focused on cybersecurity, databases, and practical academic projects.
+I am **Yassir Zahidi**, a security engineering student focused on detection, forensics, controlled validation, databases, and practical system design.
 
 - Portfolio: <https://y-zahidi.github.io>
 - GitHub: <https://github.com/y-zahidi>
 
+## License
+
+Portfolio snapshot only. See [LICENSE](LICENSE). The full implementation remains private.
