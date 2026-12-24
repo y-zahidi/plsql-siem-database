@@ -1,11 +1,6 @@
-# PLSQL SIEM Database Showcase
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/zellige/banner-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/zellige/banner-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/zellige/banner-dark.svg"><img src="assets/zellige/banner-light.svg" width="100%" alt="plsql-siem-database. Security events with chained audit hashes, ETL, and a dashboard. PostgreSQL, MongoDB, Python."></picture>
 
 > A portfolio case study in security-event modeling, database integrity, event streaming, ETL, and operational reporting.
-
-![Portfolio snapshot](https://img.shields.io/badge/status-portfolio_snapshot-5cf2c1?labelColor=0a0e14)
-![Private implementation](https://img.shields.io/badge/source-private-5cf2c1?labelColor=0a0e14)
-![Data layer](https://img.shields.io/badge/data-PostgreSQL_|_MongoDB-5cf2c1?labelColor=0a0e14)
-![Reporting](https://img.shields.io/badge/reporting-Streamlit_|_Plotly-5cf2c1?labelColor=0a0e14)
 
 ## Case file
 
@@ -28,6 +23,10 @@ The system connects a relational security-event model with an event-aware proces
 ![Transparent architecture diagram](screenshots/architecture-transparent.png)
 
 The primary path is **detection input → PostgreSQL event model → Python processing → MongoDB reporting model → dashboard**. Integrity logic remains close to the source data, while the reporting layer is optimized for analysis and presentation.
+
+## The dashboard
+
+![Security dashboard with alert counts, a timeline, and severity breakdown](screenshots/dashboard_top.png)
 
 ## Public evidence
 
@@ -65,3 +64,7 @@ I am **Yassir Zahidi**, a security engineering student focused on detection, for
 ## License
 
 Portfolio snapshot only. See [LICENSE](LICENSE). The full implementation remains private.
+
+---
+
+<sub>**More security work:** [home-lab-siem](https://github.com/y-zahidi/home-lab-siem) · [DECEPTR-UNIFIED](https://github.com/y-zahidi/DECEPTR-UNIFIED) · [ctf-writeups](https://github.com/y-zahidi/ctf-writeups) · [pentest-cheatsheet](https://github.com/y-zahidi/pentest-cheatsheet) · [everything else](https://github.com/y-zahidi)</sub>
